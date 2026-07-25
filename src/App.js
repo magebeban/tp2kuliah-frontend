@@ -9,6 +9,7 @@ import ProductsPage from './pages/ProductsPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import { AuthProvider } from './context/AuthContext';
+import { CartProvider } from './context/CartContext';
 import { trackPageview } from './analytics';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 
@@ -29,30 +30,27 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <AnalyticsRouteTracker />
-        <div className="App">
-          <Header />
+        <CartProvider>
+          <AnalyticsRouteTracker />
+          <div className="App">
+            <Header />
 
-          <Routes>
-            <Route path='/' element={<HomePage />}></Route>
-            <Route path='/products' element={<ProductsPage />}></Route>
-            <Route path='/login' element={<LoginPage />}></Route>
-            <Route path='/register' element={<RegisterPage />}></Route>
-            <Route
-              path='/cart'
-              element={
-                <ProtectedRoute>
-                  <CartPage />
-                </ProtectedRoute>
-              }
-            ></Route>
-          </Routes>
+            <Routes>
+              <Route path='/' element={<HomePage />}></Route>
+              <Route path='/products' element={<ProductsPage />}></Route>
+              <Route path='/login' element={<LoginPage />}></Route>
+              <Route path='/register' element={<RegisterPage />}></Route>
+              <Route
+                path='/cart'
+                element={
+                  <ProtectedRoute>
+                    <CartPage />
+                  </ProtectedRoute>
+                }
+              ></Route>
+            </Routes>
 
-          <Footer />
-        </div>
+            <Footer />
+          </div>
+        </CartProvider>
       </AuthProvider>
-    </BrowserRouter>
-  );
-}
-
-export default App;

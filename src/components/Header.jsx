@@ -1,10 +1,12 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/CartContext";
 
 const liStyle = { listStyleType: "none" }
 
 function Header() {
     const { user, isAuthenticated, logout } = useAuth();
+    const { totalItems } = useCart();
     const navigate = useNavigate();
 
     function handleLogout() {
@@ -25,7 +27,9 @@ function Header() {
         <ul style={{ display: "flex", gap: "16px", alignItems: "center", margin: 0, padding: 0 }}>
           <li style={liStyle}><Link to='/'>Home</Link></li>
           <li style={liStyle}><Link to='/products'>Products</Link></li>
-          <li style={liStyle}><Link to='/cart'>Cart</Link></li>
+          <li style={liStyle}>
+            <Link to='/cart'>Cart{totalItems > 0 ? ` (${totalItems})` : ""}</Link>
+          </li>
 
           {isAuthenticated ? (
             <>

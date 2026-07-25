@@ -1,10 +1,20 @@
+import { useState } from "react";
 import { formatRupiah } from "../utils"
+import { useCart } from "../context/CartContext";
 
 export default function ProductCard({ data }) {
     const id = data._id || data.id;
-    // Backend belum menyimpan URL gambar asli, jadi kita pakai placeholder
+    // Backend belum menyimpan URL gambar asli
     // konsisten per produk berdasarkan id-nya (sama seperti pola mock di modul).
     const image = data.image || `https://picsum.photos/seed/${id}/400/400`;
+    const { addToCart } = useCart();
+    const [justAdded, setJustAdded] = useState(false);
+
+    function handleAddToCart() {
+        addToCart(data);
+        setJustAdded(true);
+        setTimeout(() => setJustAdded(false), 1200);
+    }
 
     return (
         <div style={{
@@ -56,15 +66,17 @@ export default function ProductCard({ data }) {
             >{formatRupiah(data.price)}</p>
 
             <button
+                onClick={handleAddToCart}
                 style={{
                     borderRadius: "12px",
                     paddingBlock: "12px",
                     fontSize: "18px",
-                    background: "#1c1c1c",
+                    background: justAdded ? "#2e7d32" : "#1c1c1c",
                     color: "#fff",
-                    border: "none"
+                    border: "none",
+                    cursor: "pointer"
                 }}
-            >Add To Cart</button>
+            >{justAdded ? "Ditambahkan ✓" : "Add To Cart"}</button>
         </div>
     )
 }
