@@ -22,6 +22,7 @@ export function CartProvider({ children }) {
 
   function addToCart(product, qty = 1) {
     const id = product._id || product.id;
+
     setItems((prev) => {
       const existing = prev.find((item) => item.id === id);
       if (existing) {
@@ -29,7 +30,17 @@ export function CartProvider({ children }) {
           item.id === id ? { ...item, qty: item.qty + qty } : item
         );
       }
-      return [...prev, { id, name: product.name, price: product.price, qty }];
+      return [
+        ...prev,
+        {
+          id,
+          name: product.name,
+          price: product.price,
+          image: product.image || `https://picsum.photos/seed/${id}/400/400`,
+          category: product.category,
+          qty,
+        },
+      ];
     });
   }
 
