@@ -54,3 +54,8 @@ function App() {
           </div>
         </CartProvider>
       </AuthProvider>
+    </BrowserRouter>
+  );
+}
+
+export default App;
